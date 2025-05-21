@@ -11,8 +11,10 @@ export function useErrorHandler() {
 
     // Change the error in an object Error if it's not
     if (error instanceof Error) {
+      // showBoundary allows you to manually trigger the display of the Error Boundary with a given error.
       showBoundary(error);
     } else {
+      // create a new Error by converting the error value to a string
       showBoundary(new Error(String(error)));
     }
   };
