@@ -3,6 +3,8 @@ import { useAuthStore } from "../utils/store/useAuthStore";
 
 const PresentationPage = () => {
   const { user, token } = useAuthStore();
+  // The double !! converts values to true or false.
+  // True only if both exists
   const isAuthenticated = !!user && !!token;
 
   return (

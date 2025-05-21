@@ -33,7 +33,7 @@ const SearchBar = () => {
           const res = await searchBooks(researchTerm);
           setResults(res);
         } else {
-          toastError("Votre recherche doit contenir au moins 3 caractères");
+          // toastError("Votre recherche doit contenir au moins 3 caractères"); // TODO : fix because always display error on refresh
           setResults([]);
         }
       } catch (error) {

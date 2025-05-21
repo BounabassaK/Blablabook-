@@ -12,13 +12,13 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-type BookGridProps = {
+interface IBookGridProps {
   title: string;
   fetchBooks: () => Promise<IBooks>;
   currentBookId?: number;
-};
+}
 
-const BookGrid = ({ title, fetchBooks, currentBookId }: BookGridProps) => {
+const BookGrid = ({ title, fetchBooks, currentBookId }: IBookGridProps) => {
   const [bookList, setBookList] = useState<IBooks>([]);
   const { handleError } = useErrorHandler();
 
@@ -37,7 +37,7 @@ const BookGrid = ({ title, fetchBooks, currentBookId }: BookGridProps) => {
   }, [fetchBooks, currentBookId]);
 
   return (
-    <section className="content ml-[5vw] mr-[5vw] py-10">
+    <section className="ml-[5vw] mr-[5vw] py-10">
       <h2 className="text-3xl mb-4 font-bold font-title">{title}</h2>
       <Swiper
         modules={[Navigation, Pagination, A11y, Autoplay]}
@@ -65,7 +65,7 @@ const BookGrid = ({ title, fetchBooks, currentBookId }: BookGridProps) => {
             "--swiper-button-next-backgroundSize": "40px",
           } as React.CSSProperties
         }
-        className="!pb-10" // Ajoute de l'espace sous le slider pour les flèches/pagination
+        className="!pb-10"
       >
         {bookList.map((book) => {
           // Safety check to avoid errors with averageRating
@@ -73,7 +73,7 @@ const BookGrid = ({ title, fetchBooks, currentBookId }: BookGridProps) => {
           return (
             <SwiperSlide key={book.id}>
               <Link to={`/books/${book.id}`} className="block w-60 mx-auto py-2" aria-label={`Voir les détails du livre ${book.title}`}>
-                <div className="book cursor-pointer hover:shadow-lg hover:rounded-md hover:transition-shadow">
+                <div className="cursor-pointer hover:shadow-lg hover:rounded-md hover:transition-shadow">
                   <img
                     src={`https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/${book.cover_url}.jpg`}
                     alt={`Couverture de ${book.title}`}

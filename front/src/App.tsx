@@ -7,7 +7,7 @@ import Footer from "./components/layout/Footer";
 import MobileNav from "./components/layout/MobileNav";
 import BackToTopPage from "./components/BackToTopPage";
 
-import HomePage from "./pages/Home";
+import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
 import MobileCategoryPage from "./pages/MobileCategoryPage";
 import Library from "./components/Library";
