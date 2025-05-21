@@ -34,10 +34,8 @@ function App() {
     <div className="flex flex-col min-h-screen bg-white text-black dark:text-placeholder transition-colors">
       {/* Back-to-top button component */}
       <BackToTopPage />
-
       <Navbar />
       <Header />
-
       {/* Main content area that expands to fill available vertical space */}
       <main className="md:ml-64 flex-grow bg-body">
         {/* Error boundary to catch any rendering errors and show a fallback page */}
