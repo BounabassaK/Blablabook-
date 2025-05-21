@@ -106,15 +106,19 @@ const bookController = {
     }
 
     // filter by author or name
-    if (search) {
-      whereConditions[Op.or] = [
-        { title: { [Op.iLike]: `%${search}%` } }, // case insensitive on the book title
-        { "$authors.name$": { [Op.iLike]: `%${search}%` } }, // case insensitive on the author name
-      ];
-      const year = Number(search); //for the year
+    if (search && search.length >= 3) {
+      whereConditions[Op.or] = [{ title: { [Op.iLike]: `%${search}%` } }, { "$authors.name$": { [Op.iLike]: `%${search}%` } }];
+
+      const year = Number(search);
       if (!isNaN(year)) {
         whereConditions[Op.or].push({ published: year });
       }
+    } else if (search && search.length < 3) {
+      // Si la recherche est trop courte, renvoyer un message d'erreur approprié
+      return res.status(400).json({
+        error: "Recherche invalide",
+        message: "La recherche doit contenir au moins 3 caractères",
+      });
     }
 
     // If param is given, filter by category ID
