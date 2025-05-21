@@ -93,7 +93,7 @@ const authController = {
    * @param {Object} req - The request object.
    * @param {Object} res - The response object.
    */
-  async logout(_req, res) {
+  async logout(_req, res, next) {
     try {
       // Send a response indicating successful logout
       res.status(200).json({ message: "Déconnexion réussie" });
