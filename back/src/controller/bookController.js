@@ -13,7 +13,7 @@ const bookController = {
    * @returns {Array} - Object
    */
   async getAllBooks(req, res, next) {
-    const { search, categoryId, categoryName, onlyCategories, topRated, random } = req.query; // get query
+    const { search, categoryId, onlyCategories, topRated, random } = req.query; // get query
     const whereConditions = {};
     const includeOptions = [{ association: "categories" }, { association: "authors" }, { association: "reviews" }];
 
@@ -47,6 +47,7 @@ const bookController = {
               required: false,
             },
           ],
+
           // Pas besoin de where condition car nous filtrerons après
         });
 
@@ -122,14 +123,6 @@ const bookController = {
       includeOptions[0].where = includeOptions[0].where || {};
       // define categoryId as a filter
       includeOptions[0].where.id = parseInt(categoryId);
-    }
-
-    // If param is given, filter by category name
-    if (categoryName) {
-      // initialise association to prevent error
-      includeOptions[0].where = includeOptions[0].where || {};
-      // define categoryName as a filter
-      includeOptions[0].where.name = { [Op.iLike]: `%${categoryName}%` }; // case insensitive on the category name
     }
 
     try {
