@@ -7,10 +7,8 @@ import { IReview } from "../@types/review";
  * @returns Array with star count, percentage, and total count per rating
  */
 export const calculateRatingDistribution = (reviews: IReview[]) => {
-  const ratingCounts = [0, 0, 0, 0, 0];
-  const ratingsOnly = reviews.filter(
-    (r): r is IReview & { rating: number } => r.rating !== null
-  );
+  const ratingCounts = [0, 0, 0, 0, 0]; // initialize 5 bars to 0
+  const ratingsOnly = reviews.filter((r): r is IReview & { rating: number } => r.rating !== null);
 
   for (const review of ratingsOnly) {
     const rating = review.rating;
@@ -37,9 +35,7 @@ export const calculateRatingDistribution = (reviews: IReview[]) => {
  * @returns Average rating as a number (0-5)
  */
 export const calculateAverageRating = (reviews: IReview[]): number => {
-  const ratings = reviews
-    .filter((r) => r.rating !== null)
-    .map((r) => r.rating!); // Non-null assertion
+  const ratings = reviews.filter((r) => r.rating !== null).map((r) => r.rating!); // Non-null assertion
 
   if (ratings.length === 0) return 0;
 
