@@ -51,9 +51,9 @@ const ProfilePage = () => {
         </div>
       </div>
 
-      <UserBookGrid title={`Mes livres lus : ${localUser.books_already_read.length}`} books={localUser.books_already_read.slice(0, 5)} linkTo="/books/read" />
+      <UserBookGrid title={`Mes livres lus : ${localUser.books_already_read.length}`} books={localUser.books_already_read.slice(0, 5)} linkTo="read" />
 
-      <UserBookGrid title={`Mes livres à lire : ${localUser.books_wish_read.length}`} books={localUser.books_wish_read.slice(0, 5)} linkTo="/books/to-read" />
+      <UserBookGrid title={`Mes livres à lire : ${localUser.books_wish_read.length}`} books={localUser.books_wish_read.slice(0, 5)} linkTo="to-read" />
     </>
   );
 };

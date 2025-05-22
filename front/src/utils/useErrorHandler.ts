@@ -7,7 +7,7 @@ export function useErrorHandler() {
    * function to handle async error (API)
    */
   const handleError = (error: unknown) => {
-    console.error("Une erreur s'est produite:", error);
+    // console.error("Une erreur s'est produite:", error);
 
     // Change the error in an object Error if it's not
     if (error instanceof Error) {
