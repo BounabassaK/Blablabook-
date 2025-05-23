@@ -33,12 +33,14 @@ const userLibraryController = {
    * @throws {Error} Livre non trouvé (409)
    */
   async addToMyReadLibrary(req, res, next) {
+    // Verify if we are allowed to access this route
     const userId = req.user.userId;
     if (!userId) {
       return next(new ApiError("Non autorisé !", 401));
     }
     const bookId = parseInt(req.params.bookId);
 
+    // Verify if user exists
     const user = await User.findByPk(userId);
     if (!user) {
       return next(new ApiError("Utilisateur non trouvé", 404));
@@ -61,6 +63,7 @@ const userLibraryController = {
    * @throws {Error} Utilisateur ou livre non trouvé (409)
    */
   async deleteToMyReadLibrary(req, res, next) {
+    // Verify if we are allowed to access this route
     const userId = req.user.userId;
     if (!userId) {
       return next(new ApiError("Non autorisé !", 401));
