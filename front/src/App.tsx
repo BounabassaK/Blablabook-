@@ -12,8 +12,6 @@ import CategoryPage from "./pages/CategoryPage";
 import MobileCategoryPage from "./pages/MobileCategoryPage";
 import Library from "./components/Library";
 import SettingsUser from "./pages/SettingsUser";
-import UserReadPage from "./pages/UserReadPage";
-import UserToReadPage from "./pages/UserToReadPage";
 import Authentication from "./pages/Authentication";
 import Logout from "./components/authentication/Logout";
 import SearchPage from "./pages/SearchPage";
@@ -25,6 +23,7 @@ import ErrorServer from "./pages/ErrorServer";
 import { ErrorBoundary } from "react-error-boundary";
 import DetailsBookPage from "./pages/DetailsBookPage";
 import ProfilePage from "./pages/Profilepage";
+import UserLibraryPage from "./components/UserLibraryPage";
 
 function App() {
   const location = useLocation();
@@ -49,8 +48,8 @@ function App() {
             <Route path="/library" element={<Library />} />
             <Route path="/user/settings" element={<SettingsUser />} />
             <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/books/read" element={<UserReadPage />} />
-            <Route path="/books/to-read" element={<UserToReadPage />} />
+            <Route path="/books/read" element={<UserLibraryPage type="read" />} />
+            <Route path="/books/to-read" element={<UserLibraryPage type="to-read" />} />
             <Route path="/auth" element={<Authentication />} />
             <Route path="/logout" element={<Logout />} />
             <Route path="/search" element={<SearchPage />} />
