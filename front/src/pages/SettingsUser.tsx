@@ -180,14 +180,16 @@ const SettingsUser = () => {
         </div>
         <div className="flex flex-col w-full  items-center font-title">
           {/* user profile section */}
-          <div className="flex mb-5 items-center">
-            <div className="w-24 h-24 rounded-full bg-gray-300 flex items-center justify-center text-4xl mb-4">👤</div>
+          <div className="flex mb-5 items-center justify-center">
+            <div className="w-36 h-36 rounded-full flex items-center justify-center text-4xl mb-4">
+              <img src="/img/profile/elephant.png" alt="" className="rounded-full w-full h-full object-cover" />
+            </div>
             <div className="flex flex-col">
-              <p className="font-bold mt-8 ml-20 ">{userData?.name}</p>
-              <p className="font-bold mt-8 ml-20">
+              <p className="font-bold mt-8 ml-10 ">{userData?.name}</p>
+              <p className="font-bold mt-8 ml-10">
                 Nombre de livres lus : <span className="font-body font-normal tracking-wider"> {userData?.books_already_read.length} </span>
               </p>
-              <p className="font-bold mt-8 ml-20">
+              <p className="font-bold mt-8 ml-10">
                 Nombre de pages lues :{" "}
                 <span className="font-body font-normal tracking-wider">{userData?.books_already_read.reduce((total, book) => total + book.page_count, 0)}</span>
               </p>
