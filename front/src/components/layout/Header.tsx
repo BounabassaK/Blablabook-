@@ -6,7 +6,7 @@ import ThemeToggle from "../ThemeToggle";
 const Header = () => {
   const { user } = useAuthStore();
   const location = useLocation();
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path; // to compare actual URL to our link in the header and underline the selected link
   return (
     <div className="flex ml-0 sticky top-0 z-10">
       <header className="bg-header flex items-center gap-4 justify-between p-4 left-0 w-full md:ml-64 md:px-10 ml:px-6 lg:px-10 backdrop-blur-sm transition-all font-title">

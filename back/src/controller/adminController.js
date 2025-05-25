@@ -131,7 +131,6 @@ const adminController = {
 
     const { name } = req.body;
 
-    //
     if (name) {
       category.name = name;
     }

@@ -13,7 +13,7 @@ const bookController = {
    * @returns {Array} - Object
    */
   async getAllBooks(req, res, next) {
-    const { search, categoryId, categoryName, onlyCategories, topRated, random } = req.query; // get query
+    const { search, categoryId, onlyCategories, topRated, random } = req.query; // get query
     const whereConditions = {};
     const includeOptions = [{ association: "categories" }, { association: "authors" }, { association: "reviews" }];
 
@@ -47,6 +47,7 @@ const bookController = {
               required: false,
             },
           ],
+
           // Pas besoin de where condition car nous filtrerons après
         });
 
@@ -105,15 +106,19 @@ const bookController = {
     }
 
     // filter by author or name
-    if (search) {
-      whereConditions[Op.or] = [
-        { title: { [Op.iLike]: `%${search}%` } }, // case insensitive on the book title
-        { "$authors.name$": { [Op.iLike]: `%${search}%` } }, // case insensitive on the author name
-      ];
-      const year = Number(search); //for the year
+    if (search && search.length >= 3) {
+      whereConditions[Op.or] = [{ title: { [Op.iLike]: `%${search}%` } }, { "$authors.name$": { [Op.iLike]: `%${search}%` } }];
+
+      const year = Number(search);
       if (!isNaN(year)) {
         whereConditions[Op.or].push({ published: year });
       }
+    } else if (search && search.length < 3) {
+      // Si la recherche est trop courte, renvoyer un message d'erreur approprié
+      return res.status(400).json({
+        error: "Recherche invalide",
+        message: "La recherche doit contenir au moins 3 caractères",
+      });
     }
 
     // If param is given, filter by category ID
@@ -122,14 +127,6 @@ const bookController = {
       includeOptions[0].where = includeOptions[0].where || {};
       // define categoryId as a filter
       includeOptions[0].where.id = parseInt(categoryId);
-    }
-
-    // If param is given, filter by category name
-    if (categoryName) {
-      // initialise association to prevent error
-      includeOptions[0].where = includeOptions[0].where || {};
-      // define categoryName as a filter
-      includeOptions[0].where.name = { [Op.iLike]: `%${categoryName}%` }; // case insensitive on the category name
     }
 
     try {

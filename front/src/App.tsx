@@ -7,13 +7,11 @@ import Footer from "./components/layout/Footer";
 import MobileNav from "./components/layout/MobileNav";
 import BackToTopPage from "./components/BackToTopPage";
 
-import HomePage from "./pages/Home";
+import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
 import MobileCategoryPage from "./pages/MobileCategoryPage";
 import Library from "./components/Library";
 import SettingsUser from "./pages/SettingsUser";
-import UserReadPage from "./pages/UserReadPage";
-import UserToReadPage from "./pages/UserToReadPage";
 import Authentication from "./pages/Authentication";
 import Logout from "./components/authentication/Logout";
 import SearchPage from "./pages/SearchPage";
@@ -24,7 +22,8 @@ import ErrorServer from "./pages/ErrorServer";
 
 import { ErrorBoundary } from "react-error-boundary";
 import DetailsBookPage from "./pages/DetailsBookPage";
-import ProfilePage from "./pages/Profilepage";
+import ProfilePage from "./pages/ProfilePage";
+import UserLibraryPage from "./components/UserLibraryPage";
 
 function App() {
   const location = useLocation();
@@ -34,10 +33,8 @@ function App() {
     <div className="flex flex-col min-h-screen bg-white text-black dark:text-placeholder transition-colors">
       {/* Back-to-top button component */}
       <BackToTopPage />
-
       <Navbar />
       <Header />
-
       {/* Main content area that expands to fill available vertical space */}
       <main className="md:ml-64 flex-grow bg-body">
         {/* Error boundary to catch any rendering errors and show a fallback page */}
@@ -51,8 +48,8 @@ function App() {
             <Route path="/library" element={<Library />} />
             <Route path="/user/settings" element={<SettingsUser />} />
             <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/books/read" element={<UserReadPage />} />
-            <Route path="/books/to-read" element={<UserToReadPage />} />
+            <Route path="/books/read" element={<UserLibraryPage type="read" />} />
+            <Route path="/books/to-read" element={<UserLibraryPage type="to-read" />} />
             <Route path="/auth" element={<Authentication />} />
             <Route path="/logout" element={<Logout />} />
             <Route path="/search" element={<SearchPage />} />

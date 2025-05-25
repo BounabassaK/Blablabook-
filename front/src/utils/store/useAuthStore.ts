@@ -1,17 +1,17 @@
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 interface IUserAuthStore {
-  name: string,
-  id: number,
+  name: string;
+  id: number;
 }
 
 interface IAuthState {
-  user: IUserAuthStore | null
-  token: string | null
-  theme: "light" | "dark";
-  login: (name: string, id: number, token: string) => void
-  logout: () => void,
+  user: IUserAuthStore | null;
+  token: string | null;
+  theme: "light" | "dark" | null;
+  login: (name: string, id: number, token: string) => void;
+  logout: () => void;
   setUser: (userData: IUserAuthStore) => void; // Allows you to update the user and make it available to all components
   setTheme: (theme: "light" | "dark") => void;
 }
@@ -25,12 +25,12 @@ interface IAuthState {
 export const useAuthStore = create<IAuthState>()(
   persist(
     (set) => ({
-      user: null,  // Initialize user as null (not authenticated)
+      user: null, // Initialize user as null (not authenticated)
       token: null, // Initialize token as null (not authenticated)
-      theme: "light",
+      theme: null as "light" | "dark" | null,
 
       // Login function to set user data and token
-      login: (name, id, token) => set(() => ({user: {name, id}, token})),
+      login: (name, id, token) => set(() => ({ user: { name, id }, token })),
 
       // Logout function to clear user data and token
       logout: () => set({ user: null, token: null }),
@@ -39,8 +39,8 @@ export const useAuthStore = create<IAuthState>()(
       setTheme: (theme) => set({ theme }),
     }),
     {
-      name: "auth-storage",  // Key for local storage
-      partialize: (state) => ({ user: state.user, token: state.token, theme: state.theme, }),  // Specify which parts of state to persist
+      name: "auth-storage", // Key for local storage
+      partialize: (state) => ({ user: state.user, token: state.token, theme: state.theme }), // Specify which parts of state to persist
     }
   )
 );
