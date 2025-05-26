@@ -2,6 +2,7 @@
   "name": "blabla-book-back",
   "version": "1.0.0",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -11,10 +12,10 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/O-clock-Sushi/blabla-book-back/issues"
   },
   "homepage": "https://github.com/O-clock-Sushi/blabla-book-back#readme",
-  "description": ""
+  "description": "```bash # Depuis la racine du projet, se placer dans le répertoire back cd back/"
 }
