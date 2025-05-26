@@ -1,10 +1,13 @@
 import { sequelize } from "../models/associations.js";
 
 (async () => {
-  console.log("Syncing database");
+  if (process.env.NODE_ENV !== "production") {
+    console.log("Syncing database");
+  }
   await sequelize.sync({ force: true });
 
   await sequelize.close();
-
-  console.log("\n✅ Database synced\n");
+  if (process.env.NODE_ENV !== "production") {
+    console.log("\n✅ Database synced\n");
+  }
 })();

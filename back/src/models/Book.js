@@ -45,7 +45,3 @@ Book.init(
     tableName: "book",
   }
 );
-
-// Test if it works
-/* const books = await Book.findAll();
-console.log(books); */

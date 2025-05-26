@@ -36,7 +36,7 @@ app.use(errorHandler);
 
 // Start
 app.listen(process.env.PORT, () => {
-  console.log(
-    `Listening on API running ${process.env.BASE_URL}:${process.env.PORT}`
-  );
+  if (process.env.NODE_ENV !== "production") {
+    console.log(`Listening on API running ${process.env.BASE_URL}:${process.env.PORT}`);
+  }
 });

@@ -2,12 +2,16 @@ import { sequelize, Author, Book, Category } from "../models/associations.js";
 
 async function seedDatabase() {
   try {
-    console.log("---");
+    if (process.env.NODE_ENV !== "production") {
+      console.log("---");
+    }
 
     // sync models with database
     await sequelize.sync({ force: true });
-    console.log("Base de donnée synchronisée ✅");
-    console.log("Data inserted:");
+    if (process.env.NODE_ENV !== "production") {
+      console.log("Base de donnée synchronisée ✅");
+      console.log("Data inserted:");
+    }
 
     // create catégories
     const categoryData = [
@@ -24,7 +28,9 @@ async function seedDatabase() {
     ];
 
     const categories = await Category.bulkCreate(categoryData);
-    console.log(categoryData.length, "Categories ");
+    if (process.env.NODE_ENV !== "production") {
+      console.log(categoryData.length, "Categories ");
+    }
 
     // create authors
 
@@ -125,7 +131,9 @@ async function seedDatabase() {
     ];
 
     const authors = await Author.bulkCreate(authorData);
-    console.log(authorData.length, "Auteurs ");
+    if (process.env.NODE_ENV !== "production") {
+      console.log(authorData.length, "Auteurs ");
+    }
 
     // create books
 
@@ -745,7 +753,9 @@ async function seedDatabase() {
       },
     ];
     const books = await Book.bulkCreate(bookData);
-    console.log(bookData.length, "Livres ");
+    if (process.env.NODE_ENV !== "production") {
+      console.log(bookData.length, "Livres ");
+    }
 
     // join table book-author
     const bookAuthorAssociation = [
@@ -924,10 +934,14 @@ async function seedDatabase() {
 
     await sequelize.models.book_has_category.bulkCreate(bookCategoryAssociation);
   } catch (error) {
-    console.error("Erreur lors du seeding :", error);
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Erreur lors du seeding :", error);
+    }
   } finally {
-    console.log("---");
-    console.log("\n✅ Seeding done!\n");
+    if (process.env.NODE_ENV !== "production") {
+      console.log("---");
+      console.log("\n✅ Seeding done!\n");
+    }
 
     // Fermer la connexion à la base de données
     await sequelize.close();
