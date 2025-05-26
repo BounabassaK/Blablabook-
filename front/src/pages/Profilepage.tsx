@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { getOneUser } from "../api/apiUser";
 import { IUser } from "../@types";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../utils/store/useAuthStore";
 import UserBookGrid from "../components/UserBookGrid";
+import { useErrorHandler } from "../utils/useErrorHandler";
 
 const ProfilePage = () => {
   const [localUser, setLocalUser] = useState<IUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
+  const navigate = useNavigate();
+  const { handleError } = useErrorHandler();
   const { user } = useAuthStore();
 
   useEffect(() => {
     async function fetchUser() {
       if (!user?.id) {
-        setError("Utilisateur non connecté");
-        setLoading(false);
+        navigate("*");
         return;
       }
 
@@ -24,7 +24,7 @@ const ProfilePage = () => {
         const userData = await getOneUser();
         setLocalUser(userData);
       } catch (err) {
-        setError("Impossible de charger le profil.");
+        handleError(err);
       } finally {
         setLoading(false);
       }
@@ -34,7 +34,6 @@ const ProfilePage = () => {
   }, []);
 
   if (loading) return <p className="text-center">Chargement de votre profil...</p>;
-  if (error) return <p className="text-center text-red-500">{error}</p>;
   if (!localUser) return null;
 
   return (
@@ -52,9 +51,9 @@ const ProfilePage = () => {
         </div>
       </div>
 
-      <UserBookGrid title={`Mes livres lus : ${localUser.books_already_read.length}`} books={localUser.books_already_read.slice(0, 5)} linkTo="/books/read" />
+      <UserBookGrid title={`Mes livres lus : ${localUser.books_already_read.length}`} books={localUser.books_already_read.slice(0, 5)} linkTo="read" />
 
-      <UserBookGrid title={`Mes livres à lire : ${localUser.books_wish_read.length}`} books={localUser.books_wish_read.slice(0, 5)} linkTo="/books/to-read" />
+      <UserBookGrid title={`Mes livres à lire : ${localUser.books_wish_read.length}`} books={localUser.books_wish_read.slice(0, 5)} linkTo="to-read" />
     </>
   );
 };

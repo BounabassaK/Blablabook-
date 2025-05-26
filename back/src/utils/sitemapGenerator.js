@@ -3,41 +3,42 @@ import { Readable } from "stream";
 import { Book, Category } from "../models/associations.js";
 
 async function generateSitemap(hostname) {
-
   // Statics url
   const staticUrls = [
     { url: "/", changefreq: "daily", priority: 1.0 },
-    { url: "/categories", changefreq: "monthly", priority: 0.9 },
     { url: "/library", changefreq: "monthly", priority: 0.9 },
-    { url: "/auth", changefreq: "yearly", priority: 0.7 },
+    { url: "/categories", changefreq: "monthly", priority: 0.9 },
     { url: "/search", changefreq: "yearly", priority: 0.8 },
+    { url: "/auth", changefreq: "yearly", priority: 0.7 },
     { url: "/about", changefreq: "yearly", priority: 0.7 },
     { url: "/mentions-legales", changefreq: "yearly", priority: 0.7 },
   ];
 
   // get dynamics'data
   const books = await Book.findAll({
-    attributes: ["id"]
+    attributes: ["id"],
   });
 
-  const booksUrls = books.map(book => ({
+  const booksUrls = books.map((book) => ({
     url: `/books/${book.id}`,
-    changefreq: "yearly",
+    changefreq: "weekly",
     priority: 0.9,
   }));
 
   const categories = await Category.findAll({
-    attributes: ["id"]
+    attributes: ["id"],
   });
 
-  const categoriesUrls = categories.map(category => ({
+  const categoriesUrls = categories.map((category) => ({
     url: `/categories/${category.id}`,
     changefreq: "yearly",
-    priority: 0.9
+    priority: 0.9,
   }));
 
   // get all the urls in an array
   const urls = [...staticUrls, ...booksUrls, ...categoriesUrls];
+
+  // To help search engine to explore our site
 
   // create stream for sitemap
   const stream = new SitemapStream({ hostname });

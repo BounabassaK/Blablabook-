@@ -157,7 +157,7 @@ const DetailsBookPage = () => {
     };
 
     loadData();
-  }, [bookId, userId]);
+  }, [bookId]);
 
   // check if the book exists
   if (!book) {
@@ -167,10 +167,7 @@ const DetailsBookPage = () => {
   return (
     <>
       <Seo title="Détail d'un livre" description="Apprenez en davantage sur un livre" url={`${baseUrl}/books/${bookId}`} />
-      <div
-        key={book.id}
-        className="bg-body flex flex-col p-4 items-center sm:flex-col ml:flex-row lg:ml-0 xl:ml-64 md:p-8 md:gap-8 mt-5 font-body tracking-wider [word-spacing:2px]"
-      >
+      <div className="bg-body flex flex-col p-4 items-center sm:flex-col ml:flex-row lg:ml-0 xl:ml-64 md:p-8 md:gap-8 mt-5 font-body tracking-wider [word-spacing:2px]">
         <img
           src={`https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/${book.cover_url}.jpg`}
           alt=""
@@ -218,7 +215,7 @@ const DetailsBookPage = () => {
               onClick={!isRead ? handleAddRead : handleRemoveRead}
               className={`flex items-center gap-2 ${
                 isRead && !toRead
-                  ? `bg-green-300 hover:bg-green-200 dark:bg-green-600 dark:hover:bg-green-400 ${!toRead}`
+                  ? "bg-green-300 hover:bg-green-200 dark:bg-green-600 dark:hover:bg-green-400"
                   : "bg-gray-300 hover:bg-gray-200 dark:bg-gray-600 dark:hover:bg-gray-400"
               }  rounded justify-center w-40 py-2 cursor-pointer`}
               data-aos="fade-up-right"

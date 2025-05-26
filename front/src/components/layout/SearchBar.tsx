@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { searchBooks } from "../../api/apiBooks";
 import { IBook } from "../../@types";
+import { toastError } from "../../utils/toast/toastError";
 
 const SearchBar = () => {
   const [researchTerm, setResearch] = useState("");
@@ -32,6 +33,7 @@ const SearchBar = () => {
           const res = await searchBooks(researchTerm);
           setResults(res);
         } else {
+          // toastError("Votre recherche doit contenir au moins 3 caractères"); // TODO : fix because always display error on refresh
           setResults([]);
         }
       } catch (error) {
@@ -39,7 +41,6 @@ const SearchBar = () => {
         setResults([]); // optionally clear the results or show an error state
       }
     };
-
     const timer = setTimeout(fetchData, 300); // add delay to avoid too many requests
     return () => clearTimeout(timer); // clear the timeout if researchTerm changes
   }, [researchTerm]);

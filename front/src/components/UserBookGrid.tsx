@@ -9,9 +9,13 @@ type UserBookGridProps = {
 
 const UserBookGrid = ({ title, books, linkTo }: UserBookGridProps) => {
   return (
-    <section className="content ml-[5vw] mr-[5vw] py-10">
+    <section className="ml-[5vw] mr-[5vw] py-10">
       {linkTo ? (
-        <Link to={linkTo} className="block mb-4 text-3xl font-bold font-title text-gray-800 hover:underline dark:text-placeholder" aria-label={title}>
+        <Link
+          to={`/books/${linkTo}`}
+          className="block mb-4 text-3xl font-bold font-title text-gray-800 hover:underline dark:text-placeholder"
+          aria-label={title}
+        >
           {title}
         </Link>
       ) : (
@@ -19,7 +23,7 @@ const UserBookGrid = ({ title, books, linkTo }: UserBookGridProps) => {
       )}
 
       {books.length === 0 ? (
-        <p className="text-lg font-body">Aucun livre trouvé.</p>
+        <p className="text-lg font-body">Aucun livre dans cette liste.</p>
       ) : (
         <div className="grid grid-cols-1 gap-8 xxs:grid-cols-2 sm:grid-cols-3 md:grid-cols-2 ml:grid-cols-3 xl:grid-cols-5">
           {books.map((book) => {
@@ -30,7 +34,7 @@ const UserBookGrid = ({ title, books, linkTo }: UserBookGridProps) => {
                 className="block w-60 mx-auto xxs:w-full py-2"
                 aria-label={`Voir les détails du livre ${book.title}`}
               >
-                <div className="book cursor-pointer hover:shadow-lg hover:rounded-md hover:transition-shadow">
+                <div className="cursor-pointer hover:shadow-lg hover:rounded-md hover:transition-shadow">
                   <img
                     src={`https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/${book.cover_url}.jpg`}
                     alt={book.title}

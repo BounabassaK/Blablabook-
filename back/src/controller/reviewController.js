@@ -58,7 +58,8 @@ const reviewController = {
       return next(new ApiError("Aucun avis à mettre à jour pour ce livre", 404));
     }
 
-    review.rating = rating ?? review.rating; // Nullish coalescing : Use rating if it is defined (not null and not undefined), otherwise keep the old value.
+    // Nullish coalescing (??) : update the value if it is defined (not null and not undefined), otherwise keep the old value.
+    review.rating = rating ?? review.rating;
     review.title = title ?? review.title;
     review.comment = comment ?? review.comment;
     await review.save();
@@ -75,8 +76,8 @@ const reviewController = {
    * @returns {Object} - The response object with a success message.
    */
   async deleteReview(req, res, next) {
-    const userId = req.user?.userId; // ID de l'utilisateur authentifié
-    const bookId = parseInt(req.params.bookId); // ID du livre
+    const userId = req.user?.userId;
+    const bookId = parseInt(req.params.bookId);
 
     const review = await Review.findOne({
       where: {

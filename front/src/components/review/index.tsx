@@ -10,6 +10,7 @@ import { calculateAverageRating } from "../../utils/reviews";
 import { IReviewApiResponse } from "../../@types/review";
 import { deleteReview } from "../../api/apiReview";
 import { toastConfirm, toastSuccess, toastWarning } from "../../utils/toast/toaster";
+import { useErrorHandler } from "../../utils/useErrorHandler";
 
 /**
  * ReviewSection component that displays ratings, reviews, and review actions.
@@ -26,6 +27,7 @@ const ReviewSection = () => {
 
   const { bookId } = useParams();
   const numericBookId = Number(bookId);
+  const { handleError } = useErrorHandler();
 
   // Fetch review data from API
   const fetchData = async () => {
@@ -33,8 +35,8 @@ const ReviewSection = () => {
     try {
       const data = await getReviewsByBook(numericBookId);
       setReviewData(data);
-    } catch (err) {
-      console.error("Erreur API:", err);
+    } catch (error) {
+      handleError(error);
     } finally {
       setLoading(false);
     }
@@ -55,6 +57,7 @@ const ReviewSection = () => {
         toastSuccess("Votre avis a bien été supprimé.");
         fetchData();
       } catch (err: unknown) {
+        handleError(err);
         if (err instanceof Error) {
           toastWarning(err.message || "Une erreur est survenue lors de la suppression.");
         } else {
@@ -126,7 +129,7 @@ const ReviewSection = () => {
         isOpen={isModalOpen}
         onClose={() => {
           setIsModalOpen(false);
-          setReviewToEdit(null); // ✅ réinitialise le mode
+          setReviewToEdit(null); // ✅ reinitialize mode
         }}
         bookId={numericBookId}
         onReviewAdded={fetchData}
