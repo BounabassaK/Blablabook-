@@ -58,6 +58,8 @@ npm install
 cp .env.example .env
 ```
 
+Remplacer ensuite les variables du fichier `.env` par celles souhaitées.
+
 ## 🧾 Documentation de l'API
 
 Une documentation Swagger est consultable sur l'URL `/api-docs`
