@@ -32,22 +32,24 @@ const SearchBar = () => {
           const res = await searchBooks(researchTerm);
           setResults(res);
         } else {
+          // toastError("Votre recherche doit contenir au moins 3 caractères"); // TODO : fix because always display error on refresh
           setResults([]);
         }
       } catch (error) {
-        console.error("Error fetching search results:", error); // log the error if fetching fails
+        if (import.meta.env.VITE_ENV !== "production") {
+          console.error("Error fetching search results:", error);
+        } // log the error if fetching fails
         setResults([]); // optionally clear the results or show an error state
       }
     };
-
     const timer = setTimeout(fetchData, 300); // add delay to avoid too many requests
     return () => clearTimeout(timer); // clear the timeout if researchTerm changes
   }, [researchTerm]);
 
   return (
-    <div className="search-bar text-placeholder relative max-w-70 md:min-w-75 md:block font-body tracking-wider">
+    <div className="search-bar text-black text-sm relative max-w-70 md:min-w-75 md:block font-body tracking-wider dark:text-placeholder">
       <form onSubmit={handleSearch} className="flex gap-2 ">
-        <button type="submit">
+        <button type="submit" aria-label="soumettre la recherche">
           <i className="fas fa-search absolute left-3 -translate-y-1/2 pl-2"></i>
         </button>
         <input
@@ -62,7 +64,7 @@ const SearchBar = () => {
       {results.length > 0 && (
         <ul className="absolute bg-white border border-gray-200 rounded-md mt-1 w-full max-h-60 overflow-auto shadow-lg z-10 ">
           {results.map((book) => (
-            <li key={book.id} className="p-2 hover:bg-gray-100 text-sm">
+            <li key={book.id} className="p-2 hover:bg-gray-100 text-sm dark:text-black">
               <Link to={`/books/${book.id}`} onClick={handleSuggestionClick}>
                 {book.title}
               </Link>

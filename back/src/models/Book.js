@@ -35,13 +35,13 @@ Book.init(
       type: DataTypes.INTEGER,
       allowNull: false,
     },
+    rating: {
+      type: DataTypes.REAL,
+      allowNull: true,
+    },
   },
   {
     sequelize,
     tableName: "book",
   }
 );
-
-// Test if it works
-/* const books = await Book.findAll();
-console.log(books); */

@@ -1,5 +1,6 @@
 import { Book, Category } from "../models/associations.js";
-import { Op } from "sequelize";
+import { fn, col, Op, where } from "sequelize";
+import Sequelize from "sequelize";
 import { ApiError } from "../middlewares/ApiError.js";
 
 const bookController = {
@@ -12,12 +13,11 @@ const bookController = {
    * @returns {Array} - Object
    */
   async getAllBooks(req, res, next) {
-    const { search, categoryId, categoryName, onlyCategories } = req.query; // get query
-
+    const { search, categoryId, onlyCategories, topRated, random } = req.query; // get query
     const whereConditions = {};
+    const includeOptions = [{ association: "categories" }, { association: "authors" }, { association: "reviews" }];
 
-    const includeOptions = [{ association: "categories" }, { association: "authors" }];
-
+    // get all categories if asking in URL
     if (onlyCategories === "true") {
       try {
         const categories = await Category.findAll();
@@ -26,12 +26,103 @@ const bookController = {
         return next(error);
       }
     }
+
+    // get top rated books if asking in URL
+    if (topRated === "true") {
+      try {
+        // Approche simplifiée pour éviter les problèmes de group by
+        const books = await Book.findAll({
+          include: [
+            {
+              association: "reviews",
+              attributes: ["rating"],
+              required: false, // Left join pour avoir tous les livres, même sans reviews
+            },
+            {
+              association: "categories",
+              required: false,
+            },
+            {
+              association: "authors",
+              required: false,
+            },
+          ],
+
+          // Pas besoin de where condition car nous filtrerons après
+        });
+
+        // Calculer la moyenne des notes manuellement
+        const booksWithRatings = books.map((book) => {
+          const reviews = book.reviews || [];
+          const ratings = reviews.map((review) => review.rating).filter((rating) => rating !== null);
+          const averageRating = ratings.length > 0 ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : null;
+
+          // Renvoyer une version plainObject du livre avec la note moyenne
+          return {
+            ...book.get({ plain: true }),
+            averageRating,
+          };
+        });
+
+        // Trier par note moyenne (meilleure en premier) et ne prendre que les 5 premiers
+        const topBooks = booksWithRatings
+          .filter((book) => book.averageRating !== null)
+          .sort((a, b) => b.averageRating - a.averageRating)
+          .slice(0, 10);
+
+        return res.status(200).json(topBooks);
+      } catch (error) {
+        if (process.env.NODE_ENV !== "production") {
+          console.error("Error in topRated books:", error);
+        }
+        return next(error);
+      }
+    }
+
+    // get random books if asking in URL
+    if (random === "true") {
+      try {
+        const randomBooks = await Book.findAll({
+          order: [Sequelize.literal("RANDOM()")],
+          limit: 10,
+          include: includeOptions,
+        });
+
+        // Calculer manuellement les notes moyennes
+        const randomBooksWithRatings = randomBooks.map((book) => {
+          const reviews = book.reviews || [];
+          const ratings = reviews.map((review) => review.rating).filter((rating) => rating !== null);
+          const averageRating = ratings.length > 0 ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : null;
+
+          return {
+            ...book.get({ plain: true }),
+            averageRating,
+          };
+        });
+
+        return res.status(200).json(randomBooksWithRatings);
+      } catch (error) {
+        if (process.env.NODE_ENV !== "production") {
+          console.error("Error in random books:", error);
+        }
+        return next(error);
+      }
+    }
+
     // filter by author or name
-    if (search) {
-      whereConditions[Op.or] = [
-        { title: { [Op.iLike]: `%${search}%` } }, // case insensitive on the book title
-        { "$authors.name$": { [Op.iLike]: `%${search}%` } }, // case insensitive on the author name
-      ];
+    if (search && search.length >= 3) {
+      whereConditions[Op.or] = [{ title: { [Op.iLike]: `%${search}%` } }, { "$authors.name$": { [Op.iLike]: `%${search}%` } }];
+
+      const year = Number(search);
+      if (!isNaN(year)) {
+        whereConditions[Op.or].push({ published: year });
+      }
+    } else if (search && search.length < 3) {
+      // Si la recherche est trop courte, renvoyer un message d'erreur approprié
+      return res.status(400).json({
+        error: "Recherche invalide",
+        message: "La recherche doit contenir au moins 3 caractères",
+      });
     }
 
     // If param is given, filter by category ID
@@ -41,26 +132,39 @@ const bookController = {
       // define categoryId as a filter
       includeOptions[0].where.id = parseInt(categoryId);
     }
-    // If param is given, filter by category name
-    if (categoryName) {
-      // initialise association to prevent error
-      includeOptions[0].where = includeOptions[0].where || {};
-      // define categoryName as a filter
-      includeOptions[0].where.name = { [Op.iLike]: `%${categoryName}%` }; // case insensitive on the category name
-    }
 
-    const result = await Book.findAll({
-      where: whereConditions,
-      include: includeOptions,
-    });
+    try {
+      const result = await Book.findAll({
+        where: whereConditions,
+        include: [
+          ...includeOptions,
+          {
+            association: "categories",
+            through: { attributes: [] },
+          },
+          {
+            association: "authors",
+            through: { attributes: [] },
+          },
+          {
+            association: "reviews",
+            attributes: [],
+          },
+        ],
+        attributes: {
+          include: [[fn("AVG", col("reviews.rating")), "averageRating"]],
+        },
+        group: ["Book.id", "categories.id", "authors.id"],
 
-    if (result.length === 0) {
-      return res.status(200).json({
-        message: "Aucun livre trouvé.",
-        data: [],
+        order: [[Sequelize.literal('"categories"."id"'), "ASC"]],
       });
+      res.status(200).json(result);
+    } catch (error) {
+      if (process.env.NODE_ENV !== "production") {
+        console.error("Error in standard book query:", error);
+      }
+      return next(error);
     }
-    res.status(200).json(result);
   },
 
   /**
@@ -75,12 +179,7 @@ const bookController = {
     const id = parseInt(req.params.bookId);
 
     const result = await Book.findByPk(id, {
-      include: [
-        { association: "categories" },
-        { association: "authors" },
-        { association: "users_has_read" },
-        { association: "users_need_to_read" },
-      ],
+      include: [{ association: "categories" }, { association: "authors" }, { association: "users_has_read" }, { association: "users_need_to_read" }],
     });
 
     // checking if result exist, if it's not, go to the middleware errorHandler

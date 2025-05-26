@@ -4,7 +4,7 @@ import { useAuthStore } from "../../utils/store/useAuthStore";
 import { useNavigate } from "react-router-dom";
 import { FormEvent, useState } from "react";
 import { loginUser } from "../../api/apiAuth";
-import { toastSuccess } from "../../utils/toast/toastSuccess";
+import { toastSuccess } from "../../utils/toast/toaster";
 import { toastError } from "../../utils/toast/toastError";
 import PasswordField from "./PasswordField";
 
@@ -41,7 +41,7 @@ const Login = () => {
 
       navigate("/profile");
     } catch (error) {
-      toastError("Echec de la connexion");
+      toastError("Échec de la connexion");
     }
   };
 
@@ -55,9 +55,7 @@ const Login = () => {
           type="text"
           id="loginEmail"
           value={loginData.email}
-          onChange={(e) =>
-            setLoginData({ ...loginData, email: e.target.value })
-          }
+          onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
           className="w-full border border-gray-300 p-2 placeholder-placeholder rounded focus:outline-none"
           placeholder="email@example.com"
         />
@@ -70,16 +68,14 @@ const Login = () => {
           id="loginPassword"
           name="password"
           value={loginData.password}
-          onChange={(e) =>
-            setLoginData({ ...loginData, password: e.target.value })
-          }
+          onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
           placeholder="Mot de passe"
         />
       </div>
       <div className="flex justify-center">
         <button
           type="submit"
-          className="bg-gray-800 hover:bg-gray-600 text-white py-2 px-6 rounded font-title cursor-pointer"
+          className="bg-gray-800 hover:bg-gray-600 text-white py-2 px-6 rounded font-title cursor-pointe dark:bg-gray-600 dark:hover:bg-gray-400r"
           onClick={handleLogin}
         >
           Connexion

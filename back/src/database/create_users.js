@@ -1,9 +1,11 @@
-import { User } from "../models/User.js";
+import { User } from "../models/associations.js";
 import { hash } from "../services/authService.js"; // Utilise la fonction de hachage que tu as déjà
 import sequelize from "../models/client-sequelize.js";
 
 await sequelize.authenticate();
-console.log("✅ Connexion à la base de données réussie");
+if (process.env.NODE_ENV !== "production") {
+  console.log("✅ Connexion à la base de données réussie");
+}
 
 const usersToCreate = [
   {
@@ -30,16 +32,22 @@ try {
         email: userData.email,
         password: hashedPassword,
       });
-
-      console.log(`✅ Utilisateur "${userData.name}" créé`);
+      if (process.env.NODE_ENV !== "production") {
+        console.log(`✅ Utilisateur "${userData.name}" créé`);
+      }
     } else {
-      console.log(`⚠️ L'utilisateur "${userData.email}" existe déjà`);
+      if (process.env.NODE_ENV !== "production") {
+        console.log(`⚠️ L'utilisateur "${userData.email}" existe déjà`);
+      }
     }
   }
-
-  console.log("🎉 Création des utilisateurs terminée !");
+  if (process.env.NODE_ENV !== "production") {
+    console.log("🎉 Création des utilisateurs terminée !");
+  }
 } catch (err) {
-  console.error("❌ Erreur lors de la création des utilisateurs :", err);
+  if (process.env.NODE_ENV !== "production") {
+    console.error("❌ Erreur lors de la création des utilisateurs :", err);
+  }
 } finally {
   await sequelize.close();
 }

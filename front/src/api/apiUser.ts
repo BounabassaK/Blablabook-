@@ -3,28 +3,27 @@ import { IError } from "../@types/auth";
 import { authFetch } from "../utils/authFetch";
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-
+const IS_DEV = import.meta.env.VITE_ENV !== "production";
 
 // get the current user
 // return null if user does not exist
 export async function getOneUser(): Promise<IUser | null> {
-    try{
-  const response = await authFetch(`${apiBaseUrl}/user`);
-  if (!response.ok) {
-    return null; // null if the user doesn't exist
-  }
-  const user = await response.json();
+  try {
+    const response = await authFetch(`${apiBaseUrl}/user`);
+    if (!response.ok) {
+      return null; // null if the user doesn't exist
+    }
+    const user = await response.json();
 
-// return user data
-  return user;
-
-
-} catch (error) {
-    console.error("Erreur de chargement", error);
+    // return user data
+    return user;
+  } catch (error) {
+    if (IS_DEV) {
+      console.error("Erreur de chargement", error);
+    }
     throw error;
   }
 }
-
 
 // update user data
 // throw error if request failed
@@ -37,7 +36,7 @@ export const updateUser = async (data: IUserUpdate) => {
 
     const resData = await res.json();
 
- // if request failed build and throw error
+    // if request failed build and throw error
     if (!res.ok) {
       const error: IError = {
         message: resData.message || "Erreur inconnue",
@@ -47,34 +46,37 @@ export const updateUser = async (data: IUserUpdate) => {
       throw error;
     }
 
-// return updated user
+    // return updated user
     return resData;
   } catch (error) {
-    console.log("❌ Erreur capturée :", error);
+    if (IS_DEV) {
+      console.log("❌ Erreur capturée :", error);
+    }
     throw error;
   }
 };
 
 // delete current user
 export const deleteUser = async (): Promise<void> => {
-    try {
-        const res = await authFetch(`${apiBaseUrl}/user`, {
-          method: "DELETE",
-        })
-        if (!res.ok) {
-            const resData = await res.json()
-            const error: IError = {
-              message: resData.message || "unknown error",
-              status: resData.status,
-              errors: resData.errors,
-            }
-            throw error
-          }
-        } catch (error) {
-          console.error("❌ error in deleteUser", error)
-          throw error
-        }
-
+  try {
+    const res = await authFetch(`${apiBaseUrl}/user`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      const resData = await res.json();
+      const error: IError = {
+        message: resData.message || "unknown error",
+        status: resData.status,
+        errors: resData.errors,
+      };
+      throw error;
+    }
+  } catch (error) {
+    if (IS_DEV) {
+      console.error("❌ error in deleteUser", error);
+    }
+    throw error;
+  }
 };
 
 /**
@@ -88,12 +90,9 @@ export const deleteUser = async (): Promise<void> => {
  */
 export async function addToMyReadLibrary(bookId: number): Promise<IBook> {
   try {
-    const response = await authFetch(
-      `${apiBaseUrl}/user/books/read/${bookId}`,
-      {
-        method: "POST",
-      }
-    );
+    const response = await authFetch(`${apiBaseUrl}/user/books/read/${bookId}`, {
+      method: "POST",
+    });
 
     if (!response.ok) {
       throw new Error(`Impossible d'ajouter ce livre à la liste "lu" : ${response.statusText}`);
@@ -101,9 +100,10 @@ export async function addToMyReadLibrary(bookId: number): Promise<IBook> {
 
     const book = await response.json();
     return book;
-
   } catch (error) {
-    console.error(error);
+    if (IS_DEV) {
+      console.error(error);
+    }
     throw error;
   }
 }
@@ -124,9 +124,10 @@ export async function deleteToMyReadLibrary(bookId: number): Promise<boolean> {
       throw new Error(`Impossible de supprimer ce livre de la liste "lu" : ${response.statusText}`);
     }
     return true;
-
   } catch (error) {
-    console.error(error);
+    if (IS_DEV) {
+      console.error(error);
+    }
     return false;
   }
 }
@@ -147,14 +148,15 @@ export async function addToWishRead(bookId: number): Promise<IBook> {
     });
 
     if (!response.ok) {
-      throw new Error(`Impossible d'ajouter ce livre à la liste "à lire" : ${response.statusText}`)
+      throw new Error(`Impossible d'ajouter ce livre à la liste "à lire" : ${response.statusText}`);
     }
 
     const book = await response.json();
     return book;
-
   } catch (error) {
-    console.error(error);
+    if (IS_DEV) {
+      console.error(error);
+    }
     throw error;
   }
 }
@@ -176,9 +178,10 @@ export async function deleteToWishRead(bookId: number): Promise<boolean> {
       throw new Error(`Impossible de supprimer ce livre de la liste "à lire" : ${response.statusText}`);
     }
     return true;
-
   } catch (error) {
-    console.error(error);
+    if (IS_DEV) {
+      console.error(error);
+    }
     return false;
   }
 }

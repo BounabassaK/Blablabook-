@@ -33,12 +33,14 @@ const userLibraryController = {
    * @throws {Error} Livre non trouvé (409)
    */
   async addToMyReadLibrary(req, res, next) {
+    // Verify if we are allowed to access this route
     const userId = req.user.userId;
     if (!userId) {
       return next(new ApiError("Non autorisé !", 401));
     }
     const bookId = parseInt(req.params.bookId);
 
+    // Verify if user exists
     const user = await User.findByPk(userId);
     if (!user) {
       return next(new ApiError("Utilisateur non trouvé", 404));
@@ -61,6 +63,7 @@ const userLibraryController = {
    * @throws {Error} Utilisateur ou livre non trouvé (409)
    */
   async deleteToMyReadLibrary(req, res, next) {
+    // Verify if we are allowed to access this route
     const userId = req.user.userId;
     if (!userId) {
       return next(new ApiError("Non autorisé !", 401));
@@ -76,16 +79,12 @@ const userLibraryController = {
     // Verification: Book present in the list
     const isInList = await user.hasBooks_already_read(book);
     if (!isInList) {
-      return next(
-        new ApiError("Ce livre n'est pas dans votre bibliothèque lue", 400)
-      );
+      return next(new ApiError("Ce livre n'est pas dans votre bibliothèque lue", 400));
     }
 
     await user.removeBooks_already_read(book);
 
-    res
-      .status(200)
-      .json({ message: "Livre retiré de la liste des livres lus" });
+    res.status(200).json({ message: "Livre retiré de la liste des livres lus" });
   },
 
   /**
@@ -114,9 +113,7 @@ const userLibraryController = {
 
     await user.addBooks_wish_read(book);
 
-    res
-      .status(200)
-      .json({ message: "Livre ajouté à la liste des livres à lire" });
+    res.status(200).json({ message: "Livre ajouté à la liste des livres à lire" });
   },
 
   /**
@@ -142,15 +139,11 @@ const userLibraryController = {
     // Verification: Book present in the list
     const isInList = await user.removeBooks_wish_read(book);
     if (!isInList) {
-      return next(
-        new ApiError("Ce livre n'est pas dans votre bibliothèque à lire", 400)
-      );
+      return next(new ApiError("Ce livre n'est pas dans votre bibliothèque à lire", 400));
     }
     await user.removeBooks_wish_read(book);
 
-    res
-      .status(200)
-      .json({ message: "Livre retiré de la liste des livres à lire" });
+    res.status(200).json({ message: "Livre retiré de la liste des livres à lire" });
   },
 };
 

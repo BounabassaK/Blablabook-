@@ -1,5 +1,5 @@
 import sequelize from "../models/client-sequelize.js";
-import { User } from "../models/User.js";
+import { User } from "../models/associations.js";
 import { hash } from "../services/authService.js";
 
 async function createAdmin() {
@@ -13,12 +13,15 @@ async function createAdmin() {
     password,
     role: "admin",
   });
-
-  console.log("✅ Admin créé :", admin.toJSON());
+  if (process.env.NODE_ENV !== "production") {
+    console.log("✅ Admin créé :", admin.toJSON());
+  }
   process.exit();
 }
 
 createAdmin().catch((err) => {
-  console.error("❌ Erreur lors de la création de l'admin :", err);
+  if (process.env.NODE_ENV !== "production") {
+    console.error("❌ Erreur lors de la création de l'admin :", err);
+  }
   process.exit(1);
 });
