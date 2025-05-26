@@ -4,7 +4,10 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind-19B1B9?style=flat)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-# Présentation du projet
+# 📋Présentation du projet
+
+BlaBlaBook est une plateforme communautaire dédiée aux passionnés de lecture. Ici, vous pouvez explorer une large sélection de livres, noter ceux
+que vous avez lus, sauvegarder ceux que vous souhaitez lire, et surtout... partager vos avis avec d'autres lecteurs !
 
 # 🚀 Mettre en place l'environnement de travail
 
@@ -52,3 +55,7 @@ npm install
 ```bash
 cp .env.example .env
 ```
+
+# 📋 Documentation de l'API
+
+Une documentation Swagger est consultable
