@@ -4,7 +4,9 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind-19B1B9?style=flat)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-# Environnement de travail
+# Présentation du projet
+
+# 🚀 Mettre en place l'environnement de travail
 
 ### Installer les dépendances côté Back
 
@@ -28,8 +30,11 @@ cp .env.example .env
 # Créer la base de données
 npm run db:create
 
-# Charger les données présentes
+# Charger les données présentes dans le fichier de seed
 npm run db:seed
+
+# Créer à la fois un admin, un utilisateur et générer des notes aléatoirement
+npm run create:all
 ```
 
 ### Installer les dépendances côté Front
