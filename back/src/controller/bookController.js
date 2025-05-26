@@ -72,7 +72,9 @@ const bookController = {
 
         return res.status(200).json(topBooks);
       } catch (error) {
-        console.error("Error in topRated books:", error);
+        if (process.env.NODE_ENV !== "production") {
+          console.error("Error in topRated books:", error);
+        }
         return next(error);
       }
     }
@@ -100,7 +102,9 @@ const bookController = {
 
         return res.status(200).json(randomBooksWithRatings);
       } catch (error) {
-        console.error("Error in random books:", error);
+        if (process.env.NODE_ENV !== "production") {
+          console.error("Error in random books:", error);
+        }
         return next(error);
       }
     }
@@ -156,7 +160,9 @@ const bookController = {
       });
       res.status(200).json(result);
     } catch (error) {
-      console.error("Error in standard book query:", error);
+      if (process.env.NODE_ENV !== "production") {
+        console.error("Error in standard book query:", error);
+      }
       return next(error);
     }
   },

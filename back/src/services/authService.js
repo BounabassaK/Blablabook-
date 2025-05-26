@@ -10,7 +10,7 @@ import jwt from "jsonwebtoken";
  */
 export const hash = async (password) => {
   return await argon2.hash(password);
-}
+};
 
 /**
  * Verifies a plain text password against a hashed password using Argon2.
@@ -19,9 +19,9 @@ export const hash = async (password) => {
  * @param {string} hashedPassword - The hashed password to compare against.
  * @returns {Promise<boolean>} - True if the passwords match, false otherwise.
  */
-export const compare =  async (plainTextPassword, hashedPassword) => {
+export const compare = async (plainTextPassword, hashedPassword) => {
   return await argon2.verify(hashedPassword, plainTextPassword);
-}
+};
 
 /**
  * Generates a JWT token with the given payload.
@@ -31,7 +31,7 @@ export const compare =  async (plainTextPassword, hashedPassword) => {
  */
 export const generateJwtToken = (payload) => {
   return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1h" });
-}
+};
 
 /**
  * Verifies a JWT token.
@@ -43,7 +43,9 @@ export const verifyJwtToken = (token) => {
   try {
     return jwt.verify(token, process.env.JWT_SECRET);
   } catch (error) {
-    console.error("Erreur JWT :", error.message);
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Erreur JWT :", error.message);
+    }
     return null;
   }
-}
+};
