@@ -1,6 +1,7 @@
 import type { IBooks, IBook, ICategory } from "../@types";
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+const IS_DEV = import.meta.env.VITE_ENV !== "production";
 
 export async function getAllBooks(): Promise<IBooks> {
   try {
@@ -12,7 +13,9 @@ export async function getAllBooks(): Promise<IBooks> {
     const books = await response.json();
     return books;
   } catch (error) {
-    // console.error("Erreur de chargement", error);
+    if (IS_DEV) {
+      console.error("Erreur de chargement", error);
+    }
     throw error;
   }
 }
@@ -37,7 +40,9 @@ export async function getOneBook(id: number): Promise<IBook> {
     const book = await response.json();
     return book;
   } catch (error) {
-    // console.error("Erreur de chargement", error);
+    if (IS_DEV) {
+      console.error("Erreur de chargement", error);
+    }
     throw error;
   }
 }
@@ -53,7 +58,9 @@ export async function searchBooks(query: string): Promise<IBooks> {
     const books = await response.json();
     return books;
   } catch (error) {
-    // console.error("Erreur de chargement", error);
+    if (IS_DEV) {
+      console.error("Erreur de chargement", error);
+    }
     throw error;
   }
 }
@@ -77,7 +84,9 @@ export async function getAllCategories(): Promise<ICategory[]> {
     const categories = (await response.json()) as ICategory[];
     return categories;
   } catch (error) {
-    // console.error("Erreur lors de la récupération des catégories:", error);
+    if (IS_DEV) {
+      console.error("Erreur lors de la récupération des catégories:", error);
+    }
     throw error;
   }
 }
@@ -99,7 +108,9 @@ export async function getBooksByCategory(id: number): Promise<IBook[]> {
     }
     return [];
   } catch (error) {
-    // console.error("Erreur lors du chargement", error);
+    if (IS_DEV) {
+      console.error("Erreur lors du chargement", error);
+    }
     return [];
   }
 }
@@ -124,8 +135,10 @@ export async function getTopRatedBooks(): Promise<IBook[]> {
     const topBooks = (await response.json()) as IBook[];
     return topBooks;
   } catch (error) {
-    console.error("Erreur lors de la récupération des livres:", error);
-    throw new Error(`Erreur lors de la récupération des livres: ${error instanceof Error ? error.message : "Une erreur est survenue"}`);
+    if (IS_DEV) {
+      console.error("Erreur lors de la récupération des livres:", error);
+    }
+    throw error;
   }
 }
 
@@ -148,7 +161,9 @@ export async function getRandomBooks(): Promise<IBook[]> {
     const randomBooks = (await response.json()) as IBook[];
     return randomBooks;
   } catch (error) {
-    console.error("Erreur lors de la récupération des livres:", error);
+    if (IS_DEV) {
+      console.error("Erreur lors de la récupération des livres:", error);
+    }
     throw error;
   }
 }

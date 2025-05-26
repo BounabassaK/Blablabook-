@@ -17,7 +17,9 @@ export default function MobileCategoryPage() {
         const allCategories = await getAllCategories();
         setCategories(allCategories);
       } catch (error) {
-        console.log(error);
+        if (import.meta.env.VITE_ENV !== "production") {
+          console.log(error);
+        }
       }
     }
     loadCategories();

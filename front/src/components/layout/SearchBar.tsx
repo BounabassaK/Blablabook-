@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { searchBooks } from "../../api/apiBooks";
 import { IBook } from "../../@types";
-import { toastError } from "../../utils/toast/toastError";
 
 const SearchBar = () => {
   const [researchTerm, setResearch] = useState("");
@@ -37,7 +36,9 @@ const SearchBar = () => {
           setResults([]);
         }
       } catch (error) {
-        console.error("Error fetching search results:", error); // log the error if fetching fails
+        if (import.meta.env.VITE_ENV !== "production") {
+          console.error("Error fetching search results:", error);
+        } // log the error if fetching fails
         setResults([]); // optionally clear the results or show an error state
       }
     };

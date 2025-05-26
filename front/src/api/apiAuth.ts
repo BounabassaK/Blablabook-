@@ -1,6 +1,7 @@
 import { IError, ILogin, IRegister } from "../@types/auth";
 import { useAuthStore } from "../utils/store/useAuthStore";
 const API_URL = import.meta.env.VITE_API_BASE_URL;
+const IS_DEV = import.meta.env.VITE_ENV !== "production";
 
 /**
  * Function to log in a user.
@@ -34,7 +35,9 @@ export const loginUser = async (loginData: ILogin) => {
 
     return data;
   } catch (error) {
-    console.log("❌ Erreur capturée :", error);
+    if (IS_DEV) {
+      console.log("❌ Erreur capturée :", error);
+    }
     throw error;
   }
 };
@@ -68,7 +71,9 @@ export const registerUser = async (registerData: IRegister) => {
 
     return resData;
   } catch (error) {
-    console.log("❌ Erreur capturée :", error);
+    if (IS_DEV) {
+      console.log("❌ Erreur capturée :", error);
+    }
     throw error;
   }
 };
