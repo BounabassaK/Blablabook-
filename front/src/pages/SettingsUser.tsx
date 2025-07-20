@@ -34,15 +34,20 @@ const SettingsUser = () => {
   const usernameInputRef = useRef<HTMLInputElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const { handleError } = useErrorHandler();
+  const { user } = useAuthStore();
 
   // fetch user data on component mount
   useEffect(() => {
     const loadData = async () => {
+      if (!user?.id) {
+        navigate("*");
+        return;
+      }
       try {
         const oneUser = await getOneUser();
 
         if (!oneUser) {
-          navigate("/404");
+          navigate("*");
           return;
         }
         setUserData(oneUser);
