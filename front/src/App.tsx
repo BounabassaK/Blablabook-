@@ -22,7 +22,7 @@ import ErrorServer from "./pages/ErrorServer";
 
 import { ErrorBoundary } from "react-error-boundary";
 import DetailsBookPage from "./pages/DetailsBookPage";
-import ProfilePage from "./pages/ProfilePage";
+import ProfilePage from "./pages/Profilepage";
 import UserLibraryPage from "./components/UserLibraryPage";
 
 function App() {
