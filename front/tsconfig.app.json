@@ -1,27 +1,29 @@
 {
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "ES2020",
-    "useDefineForClassFields": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
+    "moduleResolution": "node",               // ✅ Nécessaire pour Jest
+    "jsx": "react-jsx",                       // ✅ Permet JSX (tsx)
+    "esModuleInterop": true,                  // ✅ Pour import propre
+    "allowJs": true,                          // ✅ Pour swaggerOptions.js
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true, // sensible a la casse
-
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "isolatedModules": true,
-    "moduleDetection": "force",
+    "forceConsistentCasingInFileNames": true,
     "noEmit": true,
-    "jsx": "react-jsx",
 
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    /* Jest & test */
+    "types": ["jest", "node"]                // ✅ Pour test, describe, expect…
   },
-  "include": ["src", "../back/src/swagger/swaggerOptions.js"]
+  "include": [
+    "src",
+    "setupTests.ts",                          // ✅ setup jest-dom
+    "../back/src/swagger/swaggerOptions.js"   // ✅ swagger
+  ]
 }
