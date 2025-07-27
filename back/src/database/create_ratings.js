@@ -15,9 +15,10 @@ const addSelectedReviews = async (req, res, next) => {
     if (!user) {
       return next(new ApiError("Identifiant invalide", 401));
     }
-
-    console.log(`Traitement de ${selectedBooks.length} livres pour l'utilisateur ID ${user.id}`);
-    console.log(`Livres favoris qui recevront une note de 5 : ${favoriteBooks.join(", ")}`);
+    if (process.env.NODE_ENV !== "production") {
+      console.log(`Traitement de ${selectedBooks.length} livres pour l'utilisateur ID ${user.id}`);
+      console.log(`Livres favoris qui recevront une note de 5 : ${favoriteBooks.join(", ")}`);
+    }
 
     // Parcourir tous les livres
     for (const book of selectedBooks) {
@@ -31,12 +32,14 @@ const addSelectedReviews = async (req, res, next) => {
 
       // Déterminer la note : 5.0 pour les favoris, aléatoire pour les autres
       const isFavorite = favoriteBooks.includes(book.id);
-      const rating = isFavorite ? 5.0 : Math.round((Math.random() * 4 + 1));
+      const rating = isFavorite ? 5.0 : Math.round(Math.random() * 4 + 1);
 
       if (existingReview) {
         // Mettre à jour la review existante
         await existingReview.update({ rating });
-        console.log(`Review mise à jour pour le livre ID ${book.id} avec la note ${rating}${isFavorite ? " (favori)" : ""}`);
+        if (process.env.NODE_ENV !== "production") {
+          console.log(`Review mise à jour pour le livre ID ${book.id} avec la note ${rating}${isFavorite ? " (favori)" : ""}`);
+        }
       } else {
         // Créer une nouvelle review avec la bonne note
         await Review.create({
@@ -44,14 +47,18 @@ const addSelectedReviews = async (req, res, next) => {
           user_id: user.id,
           rating: rating, // Utiliser la note déterminée précédemment, pas une nouvelle note aléatoire
         });
-
-        console.log(`Review ajoutée au livre ID ${book.id} avec la note ${rating}${isFavorite ? " (favori)" : ""}`);
+        if (process.env.NODE_ENV !== "production") {
+          console.log(`Review ajoutée au livre ID ${book.id} avec la note ${rating}${isFavorite ? " (favori)" : ""}`);
+        }
       }
     }
-
-    console.log("Tous les livres ont reçu une note !");
+    if (process.env.NODE_ENV !== "production") {
+      console.log("Tous les livres ont reçu une note !");
+    }
   } catch (error) {
-    console.error("Erreur lors de l'ajout des reviews :", error);
+    if (process.env.NODE_ENV !== "production") {
+      console.error("Erreur lors de l'ajout des reviews :", error);
+    }
   }
 };
 

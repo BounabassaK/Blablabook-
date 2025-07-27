@@ -58,6 +58,9 @@ const Header = () => {
         </nav>
 
         {/* Categories search */}
+        <div className="md:hidden">
+          <ThemeToggle />
+        </div>
         <Link to="/categories" className="block md:hidden pr-4 " aria-label="Voir les catégories">
           <i className="fa-solid fa-sliders text-2xl text-placeholder"></i>
         </Link>
