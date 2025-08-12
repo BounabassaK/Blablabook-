@@ -22,11 +22,7 @@ import ErrorServer from "./pages/ErrorServer";
 
 import { ErrorBoundary } from "react-error-boundary";
 import DetailsBookPage from "./pages/DetailsBookPage";
-<<<<<<< Updated upstream
 import ProfilePage from "./pages/Profilepage";
-=======
-import ProfilePage from "./pages/Profilepage"; 
->>>>>>> Stashed changes
 import UserLibraryPage from "./components/UserLibraryPage";
 
 function App() {

@@ -35,20 +35,12 @@ app.use(router);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
-// Start
-<<<<<<< Updated upstream
-app.listen(process.env.PORT, () => {
-  if (process.env.NODE_ENV !== "production") {
-    console.log(`Listening on API running ${process.env.BASE_URL}:${process.env.PORT}`);
-=======
-const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   if (process.env.NODE_ENV === 'production') {
     console.log(`✅ API running on Render: https://blabla-book.onrender.com`);
   } else {
     console.log(`✅ API running locally at http://localhost:${PORT}`);
->>>>>>> Stashed changes
   }
 });
 
